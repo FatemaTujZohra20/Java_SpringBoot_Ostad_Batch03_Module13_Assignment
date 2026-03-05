@@ -1,0 +1,115 @@
+1. Valid Entry (Success Case)
+This entry follows all rules. It should return a 201 Created status.
+Note: the genre must match the Advanced Enum names exactly.
+
+{
+  "title": "The Hobbit",
+  "author": "J.R.R. Tolkien",
+  "publication": "George Allen & Unwin",
+  "publicationYear": 1937,
+  "availableCopies": 5,
+  "genre": "Fantasy"
+}
+
+2. Valid Entry (Modern Science Fiction)
+Use this to test the Spring Boot 3 Jackson serialization.
+
+{
+  "title": "Project Hail Mary",
+  "author": "Andy Weir",
+  "publication": "Ballantine Books",
+  "publicationYear": 2021,
+  "availableCopies": 12,
+  "genre": "Science Fiction"
+}
+
+3. Invalid Entry: Future Year (Tests the YearValidator)
+Since it is currently 2026, this should trigger the custom validation message:
+"Year must be between 1000 and the current year".
+
+{
+  "title": "Future Chronicles",
+  "author": "Time Traveler",
+  "publication": "Future Press",
+  "publicationYear": 2099,
+  "availableCopies": 1,
+  "genre": "Fiction"
+}
+
+4. Invalid Entry: Empty Fields (Tests @NotBlank)
+This will return a 400 Bad Request with multiple error messages in the ErrorResponse map.
+
+{
+  "title": "",
+  "author": " ",
+  "publication": "Unknown",
+  "publicationYear": 2020,
+  "availableCopies": -5,
+  "genre": "Non-Fiction"
+}
+
+
+#######   Test Data for Publication: "Penguin"   ########
+Using these three to test    /api/books/publication/Penguin/summary.
+The summary should return 3 total books and 25 combined available copies.
+
+Book 1:
+JSON
+{
+  "title": "The Great Gatsby",
+  "author": "F. Scott Fitzgerald",
+  "publication": "Penguin",
+  "publicationYear": 1925,
+  "availableCopies": 10,
+  "genre": "Fiction"
+}
+Book 2:
+
+JSON
+{
+  "title": "1984",
+  "author": "George Orwell",
+  "publication": "Penguin",
+  "publicationYear": 1949,
+  "availableCopies": 8,
+  "genre": "Science Fiction"
+}
+Book 3:
+
+JSON
+{
+  "title": "Ulysses",
+  "author": "James Joyce",
+  "publication": "Penguin",
+  "publicationYear": 1922,
+  "availableCopies": 7,
+  "genre": "Fiction"
+}
+
+
+########    Test Data for Genre: "FANTASY"      #########
+Use these to test    /api/books/genre/FANTASY/total.
+It should return a count of 2.
+
+Book 4:
+
+JSON
+{
+  "title": "The Name of the Wind",
+  "author": "Patrick Rothfuss",
+  "publication": "DAW Books",
+  "publicationYear": 2007,
+  "availableCopies": 15,
+  "genre": "Fantasy"
+}
+Book 5:
+
+JSON
+{
+  "title": "A Game of Thrones",
+  "author": "George R.R. Martin",
+  "publication": "Bantam Spectra",
+  "publicationYear": 1996,
+  "availableCopies": 20,
+  "genre": "Fantasy"
+}
